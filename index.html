@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Диванный зал — кинокоиск</title>
+
+  <script>
+    (function () {
+      var t = localStorage.getItem('dz_theme');
+      if (t) document.documentElement.dataset.theme = t;
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">🎬 Диванный зал</h1>
+    <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">
+      🌙
+    </button>
+  </header>
+
+  <main class="main">
+    <form id="searchForm" class="search-form" role="search">
+      <label for="searchInput" class="visually-hidden">
+        Название фильма или сериала
+      </label>
+      <input
+        id="searchInput"
+        type="search"
+        name="q"
+        placeholder="Введите название…"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-primary">Найти</button>
+    </form>
+
+    <div class="filters-row">
+      <label class="filter">
+        <input type="checkbox" id="onlySeries" />
+        Только сериалы
+      </label>
+
+      <label class="filter">
+        Сортировка:
+        <select id="sortSelect" class="sort-select">
+          <option value="default">По умолчанию</option>
+          <option value="rating-desc">Сначала высокий рейтинг</option>
+          <option value="rating-asc">Сначала низкий рейтинг</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="results" class="grid" aria-label="Результаты поиска"></section>
+
+    <button id="openWatchlist" class="watchlist-fab" aria-label="Открыть список «Посмотрим»">
+      ⭐ <span id="watchlistCount">0</span>
+    </button>
+  </main>
+
+  <aside id="watchlistPanel" class="watchlist-panel" aria-hidden="true">
+    <div class="watchlist-header">
+      <h2>Посмотрим</h2>
+      <button id="closeWatchlist" aria-label="Закрыть">✕</button>
+    </div>
+    <ul id="watchlistList" class="watchlist-list"></ul>
+    <p id="watchlistEmpty" class="empty">Список пуст. Добавьте что-нибудь!</p>
+  </aside>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <button id="closeDialog" class="dialog-close" aria-label="Закрыть">✕</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html> 
