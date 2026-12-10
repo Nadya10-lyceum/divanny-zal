@@ -25,7 +25,12 @@ const FALLBACK_DATA = [
   { "id": "fb-23", "title": "Кухня", "year": "2012", "genres": ["Комедия"], "rating": 7.8, "summary": "Классика мирового кино.", "type": "Сериал" },
   { "id": "fb-24", "title": "Слово пацана. Кровь на асфальте", "year": "2023", "genres": ["Драма"], "rating": 8.0, "summary": "Классика мирового кино.", "type": "Сериал" },
   { "id": "fb-25", "title": "Атака титанов (Attack on Titan)", "year": "2013", "genres": ["Аниме"], "rating": 9.0, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-26", "title": "Тетрадь смерти (Death Note)", "year": "2006", "genres": ["Аниме"], "rating": 8.9, "summary": "Классика мирового кино.", "type": "Сериал" }
+  { "id": "fb-26", "title": "Тетрадь смерти (Death Note)", "year": "2006", "genres": ["Аниме"], "rating": 8.9, "summary": "Классика мирового кино.", "type": "Сериал" },
+  { "id": "fb-27", "title": "Once Upon a Time", "year": "2011", "genres": ["Фэнтези"], "rating": 8.5, "summary": "Сериал о сказочных персонажах в реальном мире.", "type": "Сериал" },
+  { "id": "fb-28", "title": "Harry Potter", "year": "2001", "genres": ["Фэнтези"], "rating": 8.5, "summary": "Мальчик узнаёт, что он волшебник.", "type": "Фильм" },
+  { "id": "fb-29", "title": "Home Alone", "year": "1990", "genres": ["Комедия"], "rating": 7.6, "summary": "Мальчик остаётся один дома.", "type": "Фильм" },
+  { "id": "fb-30", "title": "Karate Kid", "year": "1984", "genres": ["Спорт"], "rating": 7.2, "summary": "Подросток учится карате.", "type": "Фильм" },
+  { "id": "fb-31", "title": "Bud Air", "year": "1997", "genres": ["Комедия"], "rating": 7.0, "summary": "Приключенческая комедия.", "type": "Фильм" }
 ];
 
 // ============ КОНСТАНТЫ И ПЕРЕМЕННЫЕ ============
@@ -56,7 +61,6 @@ const detailDialog = $('detailDialog');
 const dialogContent = $('dialogContent');
 const closeDialogBtn = $('closeDialog');
 
-// Вкладки
 const tabSearch = $('tabSearch');
 const tabCatalog = $('tabCatalog');
 const searchSection = $('searchSection');
@@ -79,7 +83,7 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem(STORAGE_THEME, newTheme);
 });
 
-// ============ ИЗБРАННОЕ (WATCHLIST) ============
+// ============ ИЗБРАННОЕ ============
 function loadWatchlist() {
   try {
     watchlist = JSON.parse(localStorage.getItem(STORAGE_WATCHLIST)) || [];
@@ -101,7 +105,7 @@ function toggleWatchlist(item) {
     watchlist.push({ id: item.id, title: item.title, year: item.year, seen: false });
   }
   saveWatchlist();
-  renderCards(lastResults); // Обновляем сетку, чтобы кнопка сменилась
+  renderCards(lastResults);
 }
 
 function renderWatchlist() {
@@ -340,4 +344,3 @@ sortSelect.addEventListener('change', () => { if (searchInput.value.trim()) doSe
 // ============ СТАРТ ============
 initTheme();
 loadWatchlist();
-// Никаких вызовов поиска при входе!
