@@ -17,41 +17,65 @@
 <body>
   <header class="header">
     <h1 class="logo">🎬 Диванный зал</h1>
-    <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">
-      🌙
-    </button>
+    <button id="themeToggle" class="theme-toggle" aria-label="Переключить тему">🌙</button>
   </header>
 
   <main class="main">
-    <form id="searchForm" class="search-form" role="search">
-      <label for="searchInput" class="visually-hidden">
-        Название фильма или сериала
-      </label>
-      <input
-        id="searchInput"
-        type="search"
-        name="q"
-        placeholder="Введите название…"
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="btn-primary">Найти</button>
-    </form>
+    <!-- ВКЛАДКИ -->
+    <div class="tabs">
+      <button id="tabSearch" class="tab-btn active">🔍 Поиск</button>
+      <button id="tabCatalog" class="tab-btn">📚 Все фильмы</button>
+    </div>
 
-    <div class="filters-row">
-      <label class="filter">
-        <input type="checkbox" id="onlySeries" />
-        Только сериалы
-      </label>
+    <!-- БЛОК ПОИСКА -->
+    <div id="searchSection">
+      <form id="searchForm" class="search-form" role="search">
+        <label for="searchInput" class="visually-hidden">Название фильма или сериала</label>
+        <input
+          id="searchInput"
+          type="search"
+          name="q"
+          placeholder="Введите название…"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-primary">Найти</button>
+      </form>
 
-      <label class="filter">
-        Сортировка:
-        <select id="sortSelect" class="sort-select">
-          <option value="default">По умолчанию</option>
-          <option value="rating-desc">Сначала высокий рейтинг</option>
-          <option value="rating-asc">Сначала низкий рейтинг</option>
-        </select>
-      </label>
+      <div class="filters-row">
+        <label class="filter">
+          <input type="checkbox" id="onlySeries" />
+          Только сериалы
+        </label>
+
+        <label class="filter">
+          Сортировка:
+          <select id="sortSelect" class="sort-select">
+            <option value="default">По умолчанию</option>
+            <option value="rating-desc">Сначала высокий рейтинг</option>
+            <option value="rating-asc">Сначала низкий рейтинг</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- БЛОК КАТАЛОГА -->
+    <div id="catalogSection" style="display: none;">
+      <div class="filters-row" style="margin-top: 1rem;">
+        <label class="filter">
+          <input type="checkbox" id="catalogOnlySeries" />
+          Только сериалы
+        </label>
+
+        <label class="filter">
+          Сортировка:
+          <select id="catalogSortSelect" class="sort-select">
+            <option value="default">По умолчанию</option>
+            <option value="rating-desc">Сначала высокий рейтинг</option>
+            <option value="rating-asc">Сначала низкий рейтинг</option>
+          </select>
+        </label>
+      </div>
     </div>
 
     <p id="status" class="status" role="status" aria-live="polite"></p>
@@ -79,4 +103,4 @@
 
   <script src="app.js"></script>
 </body>
-</html> 
+</html>
