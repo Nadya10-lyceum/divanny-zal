@@ -59,6 +59,33 @@ body {
   margin: 0 auto;
 }
 
+/* Стили для вкладок */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover { background: var(--border); }
+.tab-btn.active {
+  color: var(--accent);
+  font-weight: 600;
+  background: rgba(229, 9, 20, 0.1);
+}
+
 .search-form {
   display: flex;
   gap: 0.5rem;
@@ -153,7 +180,7 @@ body {
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   animation: cardIn 0.35s ease both;
-  animation-delay: calc(var(--i, 0) * 0.05s);
+  animation-delay: calc(var(--i, 0) * 0.02s);
 }
 
 @keyframes cardIn {
@@ -216,7 +243,6 @@ body {
 
 .card-actions button:hover { background: var(--border); }
 
-/* Стиль для кнопки Смотреть в карточке */
 .watch-btn {
   background: #e50914 !important;
   color: #fff !important;
@@ -326,7 +352,6 @@ body {
 .detail-summary { color: var(--muted); line-height: 1.5; white-space: pre-line; margin-bottom: 1.5rem; }
 .detail-rating { font-weight: 600; }
 
-/* Кнопка смотреть в модалке */
 .detail-watch-btn {
   display: inline-block;
   padding: 0.8rem 1.5rem;
