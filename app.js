@@ -1,357 +1,1068 @@
-// ============ БАЗА ФИЛЬМОВ ============
-const FALLBACK_DATA = [
-  { "id": "fb-1", "title": "Побег из Шоушенка (The Shawshank Redemption)", "year": "1994", "genres": ["Драма"], "rating": 9.3, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-2", "title": "Крестный отец (The Godfather)", "year": "1972", "genres": ["Криминал"], "rating": 9.2, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-3", "title": "Темный рыцарь (The Dark Knight)", "year": "2008", "genres": ["Боевик"], "rating": 9.0, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-4", "title": "Список Шиндлера (Schindler's List)", "year": "1993", "genres": ["Драма"], "rating": 8.9, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-5", "title": "Форрест Гамп (Forrest Gump)", "year": "1994", "genres": ["Драма"], "rating": 8.8, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-6", "title": "Бойцовский клуб (Fight Club)", "year": "1999", "genres": ["Драма"], "rating": 8.8, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-7", "title": "Начало (Inception)", "year": "2010", "genres": ["Фантастика"], "rating": 8.8, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-8", "title": "Матрица (The Matrix)", "year": "1999", "genres": ["Фантастика"], "rating": 8.7, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-9", "title": "Интерстеллар (Interstellar)", "year": "2014", "genres": ["Фантастика"], "rating": 8.6, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-10", "title": "Молчание ягнят (The Silence of the Lambs)", "year": "1991", "genres": ["Триллер"], "rating": 8.6, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-11", "title": "Властелин колец: Братство Кольца", "year": "2001", "genres": ["Фэнтези"], "rating": 8.8, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-12", "title": "Гарри Поттер и философский камень", "year": "2001", "genres": ["Фэнтези"], "rating": 7.6, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-13", "title": "1+1 (Intouchables)", "year": "2011", "genres": ["Комедия"], "rating": 8.8, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-14", "title": "Брат", "year": "1997", "genres": ["Драма"], "rating": 7.9, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-15", "title": "Брат 2", "year": "2000", "genres": ["Боевик"], "rating": 7.5, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-16", "title": "Майор Гром: Чумной доктор", "year": "2021", "genres": ["Боевик"], "rating": 7.0, "summary": "Классика мирового кино.", "type": "Фильм" },
-  { "id": "fb-17", "title": "Во все тяжкие (Breaking Bad)", "year": "2008", "genres": ["Криминал"], "rating": 9.5, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-18", "title": "Игра престолов (Game of Thrones)", "year": "2011", "genres": ["Фэнтези"], "rating": 9.2, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-19", "title": "Шерлок (Sherlock)", "year": "2010", "genres": ["Детектив"], "rating": 9.1, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-20", "title": "Друзья (Friends)", "year": "1994", "genres": ["Комедия"], "rating": 9.0, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-21", "title": "Очень странные дела (Stranger Things)", "year": "2016", "genres": ["Фантастика"], "rating": 8.7, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-22", "title": "Сваты", "year": "2008", "genres": ["Комедия"], "rating": 7.8, "summary": "Комедийный сериал о двух семьях.", "type": "Сериал" },
-  { "id": "fb-23", "title": "Кухня", "year": "2012", "genres": ["Комедия"], "rating": 7.8, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-24", "title": "Слово пацана. Кровь на асфальте", "year": "2023", "genres": ["Драма"], "rating": 8.0, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-25", "title": "Атака титанов (Attack on Titan)", "year": "2013", "genres": ["Аниме"], "rating": 9.0, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-26", "title": "Тетрадь смерти (Death Note)", "year": "2006", "genres": ["Аниме"], "rating": 8.9, "summary": "Классика мирового кино.", "type": "Сериал" },
-  { "id": "fb-27", "title": "Once Upon a Time", "year": "2011", "genres": ["Фэнтези"], "rating": 8.5, "summary": "Сериал о сказочных персонажах в реальном мире.", "type": "Сериал" },
-  { "id": "fb-28", "title": "Harry Potter", "year": "2001", "genres": ["Фэнтези"], "rating": 8.5, "summary": "Мальчик узнаёт, что он волшебник.", "type": "Фильм" },
-  { "id": "fb-29", "title": "Home Alone", "year": "1990", "genres": ["Комедия"], "rating": 7.6, "summary": "Мальчик остаётся один дома.", "type": "Фильм" },
-  { "id": "fb-30", "title": "Karate Kid", "year": "1984", "genres": ["Спорт"], "rating": 7.2, "summary": "Подросток учится карате.", "type": "Фильм" },
-  { "id": "fb-31", "title": "Bud Air", "year": "1997", "genres": ["Комедия"], "rating": 7.0, "summary": "Приключенческая комедия.", "type": "Фильм" },
-  { "id": "fb-32", "title": "Хулиганы зеленой улицы", "year": "2005", "genres": ["Драма"], "rating": 7.5, "summary": "История о футбольных фанатах.", "type": "Фильм" },
-  { "id": "fb-33", "title": "Гордость и предубеждение", "year": "2005", "genres": ["Романтика"], "rating": 8.0, "summary": "Элизабет Беннет знакомится с мистером Дарси.", "type": "Фильм" },
-  { "id": "fb-34", "title": "Мстители", "year": "2012", "genres": ["Фантастика", "Боевик"], "rating": 8.0, "summary": "Команда супергероев объединяется, чтобы спасти Землю.", "type": "Фильм" },
-  { "id": "fb-35", "title": "Мстители: Эра Альтрона", "year": "2015", "genres": ["Фантастика", "Боевик"], "rating": 7.3, "summary": "Мстители сражаются с искусственным интеллектом Альтроном.", "type": "Фильм" },
-  { "id": "fb-36", "title": "Мстители: Война бесконечности", "year": "2018", "genres": ["Фантастика", "Боевик"], "rating": 8.4, "summary": "Танос стремится собрать все камни бесконечности.", "type": "Фильм" },
-  { "id": "fb-37", "title": "Мстители: Финал", "year": "2019", "genres": ["Фантастика", "Боевик"], "rating": 8.4, "summary": "Финальная битва с Таносом.", "type": "Фильм" },
-  { "id": "fb-38", "title": "Мстители: Доктор Дум", "year": "2026", "genres": ["Фантастика", "Боевик"], "rating": 8.0, "summary": "Доктор Дум бросает вызов Мстителям.", "type": "Фильм" },
-  { "id": "fb-39", "title": "Маленькие женщины", "year": "2019", "genres": ["Драма"], "rating": 7.8, "summary": "История четырёх сестёр Марч.", "type": "Фильм" },
-  { "id": "fb-40", "title": "Дрянные девчонки", "year": "2004", "genres": ["Комедия"], "rating": 7.1, "summary": "Новая ученица пытается разобраться в школьной иерархии.", "type": "Фильм" },
-  { "id": "fb-41", "title": "Блондинка в законе", "year": "2001", "genres": ["Комедия"], "rating": 6.8, "summary": "Девушка поступает в Гарвардскую школу права.", "type": "Фильм" },
-  { "id": "fb-42", "title": "Черный лебедь", "year": "2010", "genres": ["Триллер", "Драма"], "rating": 8.0, "summary": "Балерина погружается в безумие на пути к совершенству.", "type": "Фильм" }
+
+"use strict";
+
+/* =========================================
+   ДИВАННЫЙ ЗАЛ — ЛОГИКА САЙТА
+========================================= */
+
+const $ = (selector) => document.querySelector(selector);
+
+const elements = {
+  results: $("#results"),
+  status: $("#status"),
+  searchForm: $("#searchForm"),
+  searchInput: $("#searchInput"),
+  genreSelect: $("#genreSelect"),
+  sortSelect: $("#sortSelect"),
+  ratingRange: $("#ratingRange"),
+  ratingValue: $("#ratingValue"),
+  resetFilters: $("#resetFilters"),
+  loadMore: $("#loadMore"),
+  catalogCount: $("#catalogCount"),
+  sectionTitle: $("#sectionTitle"),
+
+  themeToggle: $("#themeToggle"),
+  openWatchlist: $("#openWatchlist"),
+  closeWatchlist: $("#closeWatchlist"),
+  watchlistPanel: $("#watchlistPanel"),
+  panelBackdrop: $("#panelBackdrop"),
+  watchlistList: $("#watchlistList"),
+  watchlistEmpty: $("#watchlistEmpty"),
+  watchlistCount: $("#watchlistCount"),
+  panelCount: $("#panelCount"),
+
+  detailDialog: $("#detailDialog"),
+  dialogContent: $("#dialogContent"),
+  closeDialog: $("#closeDialog"),
+
+  quickCategories: $("#quickCategories"),
+  tabCatalog: $("#tabCatalog"),
+  tabSearch: $("#tabSearch")
+};
+
+
+/* =========================================
+   НАСТРОЙКИ
+========================================= */
+
+const PAGE_SIZE = 24;
+const MAX_TVMAZE_PAGES = 3;
+
+const STORAGE_KEYS = {
+  watchlist: "dz_watchlist",
+  theme: "dz_theme"
+};
+
+const CATEGORY_NAMES = [
+  "Все",
+  "Фильм",
+  "Сериал",
+  "Мультфильм",
+  "Мультсериал",
+  "Аниме"
 ];
 
-// ============ КОНСТАНТЫ И ПЕРЕМЕННЫЕ ============
-const TVMAZE_URL = 'https://corsproxy.io/?https://api.tvmaze.com/search/shows?q=';
-const STORAGE_WATCHLIST = 'dz_watchlist';
-const STORAGE_THEME = 'dz_theme';
-const PLACEHOLDER_COLORS = ['#e50914', '#0b6e4f', '#3a0ca3', '#f77f00', '#0077b6'];
+const FALLBACK_POSTER =
+  "data:image/svg+xml;charset=UTF-8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="400" height="600">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#604b7b"/>
+          <stop offset="1" stop-color="#211b30"/>
+        </linearGradient>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#g)"/>
+      <text x="50%" y="48%" fill="#ead9ff"
+        font-family="Arial" font-size="54"
+        text-anchor="middle">ДЗ</text>
+      <text x="50%" y="58%" fill="#c6a5ff"
+        font-family="Arial" font-size="17"
+        text-anchor="middle">ДИВАННЫЙ ЗАЛ</text>
+    </svg>
+  `);
 
-let watchlist = [];
-let lastResults = [];
 
-// ============ DOM ЭЛЕМЕНТЫ ============
-const $ = (id) => document.getElementById(id);
-const searchForm = $('searchForm');
-const searchInput = $('searchInput');
-const statusEl = $('status');
-const resultsEl = $('results');
-const onlySeries = $('onlySeries');
-const sortSelect = $('sortSelect');
-const themeToggle = $('themeToggle');
-const watchlistFab = $('openWatchlist');
-const watchlistPanel = $('watchlistPanel');
-const closeWatchlist = $('closeWatchlist');
-const watchlistList = $('watchlistList');
-const watchlistEmpty = $('watchlistEmpty');
-const watchlistCount = $('watchlistCount');
-const detailDialog = $('detailDialog');
-const dialogContent = $('dialogContent');
-const closeDialogBtn = $('closeDialog');
+/* =========================================
+   СОСТОЯНИЕ САЙТА
+========================================= */
 
-const tabSearch = $('tabSearch');
-const tabCatalog = $('tabCatalog');
-const searchSection = $('searchSection');
-const catalogSection = $('catalogSection');
-const catalogOnlySeries = $('catalogOnlySeries');
-const catalogSortSelect = $('catalogSortSelect');
+let catalog = [];
+let filteredCatalog = [];
+let watchlist = loadWatchlist();
 
-// ============ ИНИЦИАЛИЗАЦИЯ ТЕМЫ ============
-function initTheme() {
-  const saved = localStorage.getItem(STORAGE_THEME) || 'light';
-  document.documentElement.dataset.theme = saved;
-  themeToggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+let activeCategory = "Все";
+let currentPage = 1;
+let searchQuery = "";
+let isLoading = false;
+
+
+/* =========================================
+   РАБОТА С ДАННЫМИ
+========================================= */
+
+function cleanText(value) {
+  if (typeof value !== "string") return "";
+
+  const temp = document.createElement("div");
+  temp.innerHTML = value;
+
+  return temp.textContent
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-themeToggle.addEventListener('click', () => {
-  const current = document.documentElement.dataset.theme;
-  const newTheme = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = newTheme;
-  themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-  localStorage.setItem(STORAGE_THEME, newTheme);
-});
+function safeNumber(value, fallback = 0) {
+  const number = Number(value);
 
-// ============ ИЗБРАННОЕ ============
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function normalizeCategory(value, title = "") {
+  const raw = String(value || "").toLowerCase();
+  const combined = `${raw} ${title}`.toLowerCase();
+
+  if (
+    raw.includes("anime") ||
+    raw.includes("аниме") ||
+    combined.includes("аниме")
+  ) {
+    return "Аниме";
+  }
+
+  if (
+    raw.includes("cartoon series") ||
+    raw.includes("мультсериал")
+  ) {
+    return "Мультсериал";
+  }
+
+  if (
+    raw.includes("animation series") ||
+    raw.includes("animated series")
+  ) {
+    return "Мультсериал";
+  }
+
+  if (
+    raw.includes("cartoon") ||
+    raw.includes("мультфильм")
+  ) {
+    return "Мультфильм";
+  }
+
+  if (
+    raw.includes("movie") ||
+    raw.includes("film") ||
+    raw.includes("фильм")
+  ) {
+    return "Фильм";
+  }
+
+  if (
+    raw.includes("show") ||
+    raw.includes("series") ||
+    raw.includes("сериал")
+  ) {
+    return "Сериал";
+  }
+
+  if (combined.includes("anime")) return "Аниме";
+
+  return "Сериал";
+}
+
+function normalizeGenres(value) {
+  if (Array.isArray(value)) {
+    return value
+      .map((genre) => {
+        if (typeof genre === "string") return genre;
+        return genre?.name || genre?.title || "";
+      })
+      .filter(Boolean);
+  }
+
+  if (typeof value === "string") {
+    return value
+      .split(/[,;|]/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  return [];
+}
+
+function normalizeItem(item, source = "local") {
+  if (!item || typeof item !== "object") return null;
+
+  const title =
+    item.title ||
+    item.name ||
+    item.originalTitle ||
+    item.original_title ||
+    item.ruTitle ||
+    "";
+
+  if (!String(title).trim()) return null;
+
+  const image =
+    item.image ||
+    item.poster ||
+    item.posterUrl ||
+    item.poster_url ||
+    item.imageUrl ||
+    item.image_url ||
+    item.cover ||
+    item.img ||
+    "";
+
+  const imageUrl =
+    typeof image === "string"
+      ? image
+      : image?.original || image?.medium || image?.url || "";
+
+  const summary =
+    item.summary ||
+    item.description ||
+    item.plot ||
+    item.overview ||
+    item.synopsis ||
+    "";
+
+  const category = normalizeCategory(
+    item.category ||
+    item.type ||
+    item.kind ||
+    item.mediaType ||
+    item.media_type ||
+    "",
+    title
+  );
+
+  const ratingValue =
+    item.rating?.average ??
+    item.rating?.value ??
+    item.rating ??
+    item.score ??
+    item.imdbRating ??
+    item.imdb_rating ??
+    0;
+
+  const yearValue =
+    item.year ||
+    item.premiered ||
+    item.releaseDate ||
+    item.release_date ||
+    item.first_air_date ||
+    "";
+
+  const yearMatch = String(yearValue).match(/\d{4}/);
+
+  const id =
+    item.id ??
+    item.tvmazeId ??
+    item.tvmaze_id ??
+    `${source}-${title.toLowerCase().replace(/\s+/g, "-")}`;
+
+  return {
+    id: String(id),
+    title: cleanText(String(title)),
+    originalTitle: cleanText(
+      String(item.originalTitle || item.original_title || "")
+    ),
+    category,
+    genres: normalizeGenres(item.genres || item.genre),
+    rating: Math.min(10, Math.max(0, safeNumber(ratingValue))),
+    year: yearMatch ? Number(yearMatch[0]) : null,
+    description: cleanText(
+      typeof summary === "string" ? summary : ""
+    ) || "Описание пока не добавлено.",
+    poster: imageUrl || "",
+    language: item.language || "",
+    status: item.status || "",
+    runtime: safeNumber(item.runtime || item.averageRuntime, 0),
+    source,
+    url: item.url || "",
+    officialSite: item.officialSite || ""
+  };
+}
+
+
+/* =========================================
+   ЗАГРУЗКА ЛОКАЛЬНЫХ ФАЙЛОВ
+========================================= */
+
+async function loadJSON(path) {
+  try {
+    const response = await fetch(path, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`Ошибка загрузки ${path}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.warn(`Не удалось загрузить ${path}:`, error.message);
+    return null;
+  }
+}
+
+function extractItems(data) {
+  if (Array.isArray(data)) return data;
+
+  if (!data || typeof data !== "object") return [];
+
+  const possibleKeys = [
+    "items",
+    "movies",
+    "shows",
+    "catalog",
+    "results",
+    "data",
+    "titles",
+    "anime"
+  ];
+
+  for (const key of possibleKeys) {
+    if (Array.isArray(data[key])) return data[key];
+  }
+
+  return [];
+}
+
+async function loadLocalCatalog() {
+  const files = [
+    "fallback.json",
+    "extra.json"
+  ];
+
+  const results = await Promise.all(
+    files.map((file) => loadJSON(file))
+  );
+
+  const items = [];
+
+  results.forEach((data) => {
+    items.push(...extractItems(data));
+  });
+
+  return items
+    .map((item) => normalizeItem(item, "local"))
+    .filter(Boolean);
+}
+
+
+/* =========================================
+   ЗАГРУЗКА TVMAZE
+========================================= */
+
+function normalizeTVMaze(show) {
+  if (!show) return null;
+
+  const category = show.genres?.some((genre) =>
+    /animation/i.test(genre)
+  )
+    ? "Мультсериал"
+    : "Сериал";
+
+  return normalizeItem({
+    id: `tvmaze-${show.id}`,
+    title: show.name,
+    originalTitle: show.name,
+    category,
+    genres: show.genres || [],
+    rating: show.rating?.average || 0,
+    premiered: show.premiered || "",
+    summary: show.summary || "",
+    image: show.image?.original || show.image?.medium || "",
+    language: show.language || "",
+    status: show.status || "",
+    runtime: show.averageRuntime || show.runtime || 0,
+    url: show.url || "",
+    officialSite: show.officialSite || ""
+  }, "tvmaze");
+}
+
+async function loadTVMazeCatalog() {
+  const tasks = [];
+
+  for (let page = 0; page < MAX_TVMAZE_PAGES; page++) {
+    tasks.push(
+      fetch(`https://api.tvmaze.com/shows?page=${page}`)
+        .then((response) => {
+          if (!response.ok) throw new Error("TVMaze недоступен");
+          return response.json();
+        })
+        .catch((error) => {
+          console.warn("TVMaze:", error.message);
+          return [];
+        })
+    );
+  }
+
+  const pages = await Promise.all(tasks);
+
+  return pages
+    .flat()
+    .map(normalizeTVMaze)
+    .filter(Boolean);
+}
+
+
+/* =========================================
+   ОБЪЕДИНЕНИЕ КАТАЛОГА
+========================================= */
+
+function mergeCatalog(...collections) {
+  const map = new Map();
+
+  collections.flat().forEach((item) => {
+    if (!item || !item.title) return;
+
+    const key = item.title
+      .toLowerCase()
+      .replace(/[ё]/g, "е")
+      .replace(/[^a-zа-я0-9]/gi, "");
+
+    if (!map.has(key)) {
+      map.set(key, item);
+      return;
+    }
+
+    const existing = map.get(key);
+
+    map.set(key, {
+      ...existing,
+      ...item,
+      poster: item.poster || existing.poster,
+      description:
+        item.description !== "Описание пока не добавлено."
+          ? item.description
+          : existing.description,
+      genres: item.genres?.length
+        ? item.genres
+        : existing.genres,
+      rating: item.rating || existing.rating
+    });
+  });
+
+  return [...map.values()];
+}
+
+
+/* =========================================
+   ИЗБРАННОЕ
+========================================= */
+
 function loadWatchlist() {
   try {
-    watchlist = JSON.parse(localStorage.getItem(STORAGE_WATCHLIST)) || [];
-  } catch { watchlist = []; }
-  renderWatchlist();
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEYS.watchlist) || "[]"
+    );
+
+    return Array.isArray(stored) ? stored : [];
+  } catch {
+    return [];
+  }
 }
 
 function saveWatchlist() {
-  localStorage.setItem(STORAGE_WATCHLIST, JSON.stringify(watchlist));
-  renderWatchlist();
-}
-
-function isInWatchlist(id) { return watchlist.some(x => x.id === id); }
-
-function toggleWatchlist(item) {
-  if (isInWatchlist(item.id)) {
-    watchlist = watchlist.filter(x => x.id !== item.id);
-  } else {
-    watchlist.push({ id: item.id, title: item.title, year: item.year, seen: false });
-  }
-  saveWatchlist();
-  renderCards(lastResults);
-}
-
-function renderWatchlist() {
-  watchlistList.innerHTML = '';
-  watchlistCount.textContent = watchlist.length;
-  watchlistEmpty.hidden = watchlist.length > 0;
-
-  watchlist.forEach(item => {
-    const li = document.createElement('li');
-    li.style.display = 'flex'; li.style.justifyContent = 'space-between'; li.style.alignItems = 'center';
-    
-    const info = document.createElement('div');
-    const title = document.createElement('span');
-    title.textContent = `${item.title} (${item.year})`;
-    if (item.seen) title.style.textDecoration = 'line-through';
-    
-    const seenLabel = document.createElement('label');
-    seenLabel.style.fontSize = '0.75rem';
-    const check = document.createElement('input');
-    check.type = 'checkbox';
-    check.checked = item.seen;
-    check.addEventListener('change', (e) => { item.seen = e.target.checked; saveWatchlist(); });
-    seenLabel.append(check, ' Видели');
-    
-    info.append(title, document.createElement('br'), seenLabel);
-    
-    const delBtn = document.createElement('button');
-    delBtn.textContent = '✕';
-    delBtn.addEventListener('click', () => {
-      watchlist = watchlist.filter(x => x.id !== item.id);
-      saveWatchlist();
-      renderCards(lastResults);
-    });
-    
-    li.append(info, delBtn);
-    watchlistList.appendChild(li);
-  });
-}
-
-watchlistFab.addEventListener('click', () => {
-  watchlistPanel.classList.add('open');
-  watchlistPanel.setAttribute('aria-hidden', 'false');
-});
-closeWatchlist.addEventListener('click', () => {
-  watchlistPanel.classList.remove('open');
-  watchlistPanel.setAttribute('aria-hidden', 'true');
-});
-
-// ============ ОТРИСОВКА КАРТОЧЕК ============
-function getColor(id) {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = id.charCodeAt(i) + ((hash << 5) - hash);
-  return PLACEHOLDER_COLORS[Math.abs(hash) % PLACEHOLDER_COLORS.length];
-}
-
-function renderCards(items) {
-  lastResults = items;
-  resultsEl.innerHTML = '';
-
-  if (items.length === 0) {
-    resultsEl.innerHTML = '<div class="empty-state"><span class="emoji">🍿</span>Ничего не найдено.</div>';
-    return;
-  }
-
-  items.forEach((item, index) => {
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.style.setProperty('--i', index);
-    card.tabIndex = 0;
-
-    const poster = document.createElement('div');
-    poster.className = 'card-poster';
-    poster.style.background = getColor(item.id);
-    poster.textContent = (item.title || '?').charAt(0).toUpperCase();
-
-    const body = document.createElement('div');
-    body.className = 'card-body';
-
-    const h3 = document.createElement('h3');
-    h3.className = 'card-title';
-    h3.textContent = item.title;
-
-    const meta = document.createElement('p');
-    meta.className = 'card-meta';
-    meta.textContent = [item.year, item.type, item.rating ? '★ ' + item.rating : ''].filter(Boolean).join(' · ');
-
-    const actions = document.createElement('div');
-    actions.className = 'card-actions';
-
-    const watchBtn = document.createElement('button');
-    watchBtn.className = 'watch-btn';
-    watchBtn.textContent = '▶ Смотреть';
-    watchBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      window.open(`https://rutube.ru/search/?query=${encodeURIComponent(item.title)}`, '_blank');
-    });
-
-    const addBtn = document.createElement('button');
-    addBtn.textContent = isInWatchlist(item.id) ? '★ В списке' : '+ Посмотрим';
-    addBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleWatchlist(item);
-    });
-
-    actions.append(watchBtn, addBtn);
-    body.append(h3, meta, actions);
-    card.append(poster, body);
-
-    card.addEventListener('click', () => openDetails(item));
-    resultsEl.appendChild(card);
-  });
-}
-
-// ============ МОДАЛКА ============
-function openDetails(item) {
-  dialogContent.innerHTML = `
-    <h2 class="detail-title">${item.title}</h2>
-    <p class="card-meta">${[item.year, item.type].filter(Boolean).join(' · ')}</p>
-    <p class="detail-rating">${item.rating ? '★ ' + item.rating : ''}</p>
-    <p class="detail-summary">${item.summary || 'Описание отсутствует.'}</p>
-    <a class="detail-watch-btn" href="https://rutube.ru/search/?query=${encodeURIComponent(item.title)}" target="_blank">▶ Смотреть на Rutube</a>
-  `;
-  detailDialog.showModal();
-}
-
-closeDialogBtn.addEventListener('click', () => detailDialog.close());
-detailDialog.addEventListener('click', (e) => { if (e.target === detailDialog) detailDialog.close(); });
-
-// ============ ПОИСК ============
-async function doSearch(query) {
-  const q = query.trim();
-  if (!q) {
-    setStatus('Введите название.');
-    renderCards([]);
-    return;
-  }
-
-  setStatus('Загружаем…');
-  resultsEl.innerHTML = '';
-
-  let items = [];
-  let fromFallback = false;
-
   try {
-    const res = await fetch(TVMAZE_URL + encodeURIComponent(q));
-    if (!res.ok) throw new Error('API error');
-    const data = await res.json();
-    items = data.map(({ show }) => ({
-      id: 'tv-' + show.id,
-      title: show.name,
-      year: show.premiered ? show.premiered.slice(0, 4) : '',
-      type: show.type || '',
-      rating: show.rating?.average || null,
-      summary: show.summary ? show.summary.replace(/<[^>]+>/g, '') : ''
-    }));
-    
-    if (items.length === 0) {
-      items = fetchFallback(q);
-      if (items.length > 0) fromFallback = true;
-    }
-  } catch (err) {
-    items = fetchFallback(q);
-    fromFallback = true;
+    localStorage.setItem(
+      STORAGE_KEYS.watchlist,
+      JSON.stringify(watchlist)
+    );
+  } catch (error) {
+    console.warn("Не удалось сохранить список:", error);
   }
-
-  if (onlySeries.checked) {
-    items = items.filter(i => /сериал|series/i.test(i.type));
-  }
-
-  if (sortSelect.value === 'rating-desc') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  else if (sortSelect.value === 'rating-asc') items.sort((a, b) => (a.rating || 0) - (b.rating || 0));
-
-  if (!items.length) {
-    setStatus('Ничего не найдено.');
-    renderCards([]);
-    return;
-  }
-
-  setStatus((fromFallback ? '📁 Локальный каталог: ' : '') + `Найдено: ${items.length}`);
-  renderCards(items);
 }
 
-function fetchFallback(query) {
-  const q = query.toLowerCase();
-  return FALLBACK_DATA.filter(item => item.title.toLowerCase().includes(q));
+function isFavorite(id) {
+  return watchlist.some((item) => String(item.id) === String(id));
 }
 
-function setStatus(text) { statusEl.textContent = text; }
+function toggleFavorite(id) {
+  const item = catalog.find(
+    (entry) => String(entry.id) === String(id)
+  );
 
-// ============ ВКЛАДКИ И КАТАЛОГ ============
-tabSearch.addEventListener('click', () => {
-  tabSearch.classList.add('active');
-  tabCatalog.classList.remove('active');
-  searchSection.style.display = 'block';
-  catalogSection.style.display = 'none';
-  resultsEl.innerHTML = '';
-  setStatus('');
-});
+  if (!item) return;
 
-tabCatalog.addEventListener('click', () => {
-  tabCatalog.classList.add('active');
-  tabSearch.classList.remove('active');
-  searchSection.style.display = 'none';
-  catalogSection.style.display = 'block';
+  if (isFavorite(id)) {
+    watchlist = watchlist.filter(
+      (entry) => String(entry.id) !== String(id)
+    );
+  } else {
+    watchlist.push(item);
+  }
+
+  saveWatchlist();
+  updateWatchlist();
   renderCatalog();
-});
+}
+
+function updateWatchlist() {
+  if (!elements.watchlistList) return;
+
+  elements.watchlistCount.textContent = watchlist.length;
+  elements.panelCount.textContent = watchlist.length;
+
+  elements.watchlistEmpty.hidden = watchlist.length > 0;
+
+  elements.watchlistList.innerHTML = watchlist
+    .map((item) => `
+      <li class="watchlist-item">
+        <img
+          src="${escapeHTML(item.poster || FALLBACK_POSTER)}"
+          alt=""
+          loading="lazy"
+        >
+
+        <div class="watchlist-item-info">
+          <b>${escapeHTML(item.title)}</b>
+          <small>
+            ${escapeHTML(item.category)} · ${item.year || "Год неизвестен"}
+          </small>
+        </div>
+
+        <button
+          class="remove-favorite"
+          type="button"
+          data-remove="${escapeHTML(item.id)}"
+          aria-label="Удалить из списка"
+        >×</button>
+      </li>
+    `)
+    .join("");
+}
+
+function openWatchlist() {
+  elements.watchlistPanel.classList.add("open");
+  elements.panelBackdrop.classList.add("visible");
+  elements.watchlistPanel.setAttribute("aria-hidden", "false");
+}
+
+function closeWatchlist() {
+  elements.watchlistPanel.classList.remove("open");
+  elements.panelBackdrop.classList.remove("visible");
+  elements.watchlistPanel.setAttribute("aria-hidden", "true");
+}
+
+
+/* =========================================
+   БЕЗОПАСНЫЙ ВЫВОД ТЕКСТА
+========================================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+
+/* =========================================
+   КАРТОЧКИ
+========================================= */
+
+function createCard(item, index) {
+  const favorite = isFavorite(item.id);
+
+  return `
+    <article class="movie-card" style="animation-delay:${Math.min(index, 12) * 35}ms">
+
+      <div class="movie-poster">
+
+        <img
+          src="${escapeHTML(item.poster || FALLBACK_POSTER)}"
+          alt="Постер: ${escapeHTML(item.title)}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${FALLBACK_POSTER}'"
+        >
+
+        <span class="movie-rating">
+          ${item.rating ? item.rating.toFixed(1) : "—"}
+        </span>
+
+        <button
+          class="favorite-button ${favorite ? "active" : ""}"
+          type="button"
+          data-favorite="${escapeHTML(item.id)}"
+          aria-label="${favorite ? "Удалить из избранного" : "Добавить в избранное"}"
+          aria-pressed="${favorite}"
+        >
+          ${favorite ? "♥" : "♡"}
+        </button>
+
+      </div>
+
+      <div class="movie-info">
+
+        <div class="movie-meta">
+          <span>${item.year || "Год неизвестен"}</span>
+          <span>${escapeHTML(item.category)}</span>
+        </div>
+
+        <h3 class="movie-title">
+          ${escapeHTML(item.title)}
+        </h3>
+
+        <p class="movie-description">
+          ${escapeHTML(item.description)}
+        </p>
+
+        <div class="movie-card-footer">
+
+          <span class="movie-type">
+            ${escapeHTML(item.genres[0] || item.category)}
+          </span>
+
+          <button
+            class="details-button"
+            type="button"
+            data-details="${escapeHTML(item.id)}"
+          >
+            Подробнее ↗
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+}
 
 function renderCatalog() {
-  setStatus('');
-  let items = [...FALLBACK_DATA];
+  const start = 0;
+  const end = currentPage * PAGE_SIZE;
 
-  if (catalogOnlySeries.checked) {
-    items = items.filter(i => /сериал|series/i.test(i.type));
-  }
+  const visibleItems = filteredCatalog.slice(start, end);
 
-  if (catalogSortSelect.value === 'rating-desc') items.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  else if (catalogSortSelect.value === 'rating-asc') items.sort((a, b) => (a.rating || 0) - (b.rating || 0));
-  else items.sort((a, b) => a.title.localeCompare(b.title));
+  elements.results.innerHTML = visibleItems.length
+    ? visibleItems.map(createCard).join("")
+    : `
+      <div class="empty-state">
+        <strong>Ничего не нашлось 🥺</strong>
+        Попробуй изменить запрос или сбросить фильтры.
+      </div>
+    `;
 
-  setStatus(`📚 В каталоге: ${items.length}`);
-  renderCards(items);
+  elements.status.textContent =
+    `Показано ${visibleItems.length} из ${filteredCatalog.length}`;
+
+  elements.loadMore.hidden =
+    visibleItems.length >= filteredCatalog.length;
+
+  elements.catalogCount.textContent = catalog.length;
 }
 
-catalogOnlySeries.addEventListener('change', renderCatalog);
-catalogSortSelect.addEventListener('change', renderCatalog);
 
-// ============ СОБЫТИЯ ============
-searchForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  doSearch(searchInput.value);
+/* =========================================
+   ФИЛЬТРАЦИЯ
+========================================= */
+
+function applyFilters() {
+  const query = searchQuery
+    .toLowerCase()
+    .replace(/[ё]/g, "е")
+    .trim();
+
+  const genre = elements.genreSelect.value;
+  const minimumRating = safeNumber(elements.ratingRange.value, 0);
+  const sort = elements.sortSelect.value;
+
+  filteredCatalog = catalog.filter((item) => {
+    const title = item.title
+      .toLowerCase()
+      .replace(/[ё]/g, "е");
+
+    const originalTitle = item.originalTitle
+      .toLowerCase()
+      .replace(/[ё]/g, "е");
+
+    const description = item.description.toLowerCase();
+    const genres = item.genres.join(" ").toLowerCase();
+
+    const matchesQuery =
+      !query ||
+      title.includes(query) ||
+      originalTitle.includes(query) ||
+      description.includes(query) ||
+      genres.includes(query);
+
+    const matchesCategory =
+      activeCategory === "Все" ||
+      item.category === activeCategory;
+
+    const matchesGenre =
+      genre === "Все" ||
+      item.genres.includes(genre);
+
+    const matchesRating = item.rating >= minimumRating;
+
+    return (
+      matchesQuery &&
+      matchesCategory &&
+      matchesGenre &&
+      matchesRating
+    );
+  });
+
+  if (sort === "rating-desc") {
+    filteredCatalog.sort((a, b) => b.rating - a.rating);
+  } else if (sort === "rating-asc") {
+    filteredCatalog.sort((a, b) => a.rating - b.rating);
+  } else if (sort === "year-desc") {
+    filteredCatalog.sort((a, b) => (b.year || 0) - (a.year || 0));
+  } else if (sort === "title") {
+    filteredCatalog.sort((a, b) =>
+      a.title.localeCompare(b.title, "ru")
+    );
+  } else {
+    filteredCatalog.sort((a, b) => b.rating - a.rating);
+  }
+
+  currentPage = 1;
+  renderCatalog();
+}
+
+function updateGenres() {
+  const genres = [
+    ...new Set(catalog.flatMap((item) => item.genres))
+  ].sort((a, b) => a.localeCompare(b, "ru"));
+
+  const previous = elements.genreSelect.value;
+
+  elements.genreSelect.innerHTML = `
+    <option value="Все">Все жанры</option>
+    ${genres.map((genre) => `
+      <option value="${escapeHTML(genre)}">
+        ${escapeHTML(genre)}
+      </option>
+    `).join("")}
+  `;
+
+  if (genres.includes(previous)) {
+    elements.genreSelect.value = previous;
+  }
+}
+
+function resetFilters() {
+  searchQuery = "";
+  activeCategory = "Все";
+
+  elements.searchInput.value = "";
+  elements.genreSelect.value = "Все";
+  elements.sortSelect.value = "popular";
+  elements.ratingRange.value = "0";
+  elements.ratingValue.textContent = "0";
+
+  document.querySelectorAll(".category-chip").forEach((button) => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === "Все"
+    );
+  });
+
+  applyFilters();
+}
+
+
+/* =========================================
+   ПОДРОБНОСТИ О ПРОИЗВЕДЕНИИ
+========================================= */
+
+function openDetails(id) {
+  const item = catalog.find(
+    (entry) => String(entry.id) === String(id)
+  );
+
+  if (!item) return;
+
+  elements.dialogContent.innerHTML = `
+    <div class="detail-layout">
+
+      <img
+        class="detail-poster"
+        src="${escapeHTML(item.poster || FALLBACK_POSTER)}"
+        alt="Постер: ${escapeHTML(item.title)}"
+      >
+
+      <div class="detail-copy">
+
+        <div class="detail-tags">
+          <span>${escapeHTML(item.category)}</span>
+          ${item.year ? `<span>${item.year}</span>` : ""}
+          ${item.rating ? `<span>★ ${item.rating.toFixed(1)}</span>` : ""}
+        </div>
+
+        <h2>${escapeHTML(item.title)}</h2>
+
+        ${item.originalTitle
+          ? `<p>Оригинальное название: ${escapeHTML(item.originalTitle)}</p>`
+          : ""
+        }
+
+        <p>${escapeHTML(item.description)}</p>
+
+        <div class="detail-tags">
+          ${item.genres.map((genre) =>
+            `<span>${escapeHTML(genre)}</span>`
+          ).join("")}
+        </div>
+
+        ${item.runtime
+          ? `<p>Продолжительность: ${item.runtime} мин.</p>`
+          : ""
+        }
+
+        ${item.language
+          ? `<p>Язык: ${escapeHTML(item.language)}</p>`
+          : ""
+        }
+
+        ${item.status
+          ? `<p>Статус: ${escapeHTML(item.status)}</p>`
+          : ""
+        }
+
+        <button
+          class="search-submit"
+          type="button"
+          data-favorite="${escapeHTML(item.id)}"
+        >
+          ${isFavorite(item.id)
+            ? "♥ Убрать из моего списка"
+            : "♡ Добавить в мой список"
+          }
+        </button>
+
+        ${item.url
+          ? `<p><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">Открыть страницу произведения ↗</a></p>`
+          : ""
+        }
+
+      </div>
+    </div>
+  `;
+
+  elements.detailDialog.showModal();
+}
+
+
+/* =========================================
+   ТЕМА
+========================================= */
+
+function setTheme(theme) {
+  const selected = theme === "light" ? "light" : "dark";
+
+  document.documentElement.dataset.theme = selected;
+
+  try {
+    localStorage.setItem(STORAGE_KEYS.theme, selected);
+  } catch {}
+
+  elements.themeToggle.textContent =
+    selected === "dark" ? "☀" : "☾";
+}
+
+function toggleTheme() {
+  const current = document.documentElement.dataset.theme;
+
+  setTheme(current === "dark" ? "light" : "dark");
+}
+
+
+/* =========================================
+   СОБЫТИЯ
+========================================= */
+
+function bindEvents() {
+  elements.searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    searchQuery = elements.searchInput.value;
+    applyFilters();
+
+    elements.sectionTitle.innerHTML =
+      searchQuery
+        ? `Результаты <span>поиска</span>`
+        : `Популярное <span>для вечера</span>`;
+  });
+
+  elements.searchInput.addEventListener("input", () => {
+    if (!elements.searchInput.value.trim()) {
+      searchQuery = "";
+      elements.sectionTitle.innerHTML =
+        `Популярное <span>для вечера</span>`;
+      applyFilters();
+    }
+  });
+
+  elements.genreSelect.addEventListener("change", applyFilters);
+  elements.sortSelect.addEventListener("change", applyFilters);
+
+  elements.ratingRange.addEventListener("input", () => {
+    elements.ratingValue.textContent = elements.ratingRange.value;
+    applyFilters();
+  });
+
+  elements.resetFilters.addEventListener("click", resetFilters);
+
+  elements.quickCategories.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-category]");
+
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
+
+    document.querySelectorAll(".category-chip").forEach((chip) => {
+      chip.classList.toggle("active", chip === button);
+    });
+
+    applyFilters();
+  });
+
+  elements.results.addEventListener("click", (event) => {
+    const favoriteButton = event.target.closest("[data-favorite]");
+    const detailsButton = event.target.closest("[data-details]");
+
+    if (favoriteButton) {
+      toggleFavorite(favoriteButton.dataset.favorite);
+      return;
+    }
+
+    if (detailsButton) {
+      openDetails(detailsButton.dataset.details);
+    }
+  });
+
+  elements.watchlistList.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove]");
+
+    if (!button) return;
+
+    toggleFavorite(button.dataset.remove);
+  });
+
+  elements.openWatchlist.addEventListener("click", openWatchlist);
+  elements.closeWatchlist.addEventListener("click", closeWatchlist);
+  elements.panelBackdrop.addEventListener("click", closeWatchlist);
+
+  elements.themeToggle.addEventListener("click", toggleTheme);
+
+  elements.closeDialog.addEventListener("click", () => {
+    elements.detailDialog.close();
+  });
+
+  elements.detailDialog.addEventListener("click", (event) => {
+    if (event.target === elements.detailDialog) {
+      elements.detailDialog.close();
+    }
+
+    const favoriteButton = event.target.closest("[data-favorite]");
+
+    if (favoriteButton) {
+      const id = favoriteButton.dataset.favorite;
+      toggleFavorite(id);
+
+      const item = catalog.find(
+        (entry) => String(entry.id) === String(id)
+      );
+
+      if (item) openDetails(id);
+    }
+  });
+
+  elements.loadMore.addEventListener("click", () => {
+    currentPage++;
+    renderCatalog();
+  });
+
+  elements.tabCatalog.addEventListener("click", () => {
+    elements.tabCatalog.classList.add("active");
+    elements.tabSearch.classList.remove("active");
+
+    elements.searchInput.focus();
+    document.querySelector(".discovery").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
+  elements.tabSearch.addEventListener("click", () => {
+    elements.tabSearch.classList.add("active");
+    elements.tabCatalog.classList.remove("active");
+
+    elements.searchInput.focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeWatchlist();
+    }
+  });
+}
+
+
+/* =========================================
+   ЗАПУСК
+========================================= */
+
+async function init() {
+  bindEvents();
+
+  let savedTheme = "dark";
+
+  try {
+    savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
+  } catch {}
+
+  setTheme(savedTheme);
+  updateWatchlist();
+
+  elements.status.textContent = "Загружаем твою кинотеку...";
+
+  const localItems = await loadLocalCatalog();
+
+  catalog = mergeCatalog(localItems);
+
+  // Сначала показываем локальные данные:
+  // каталог может работать даже без интернета.
+  updateGenres();
+  applyFilters();
+
+  // Затем пробуем дополнить каталог данными TVMaze.
+  isLoading = true;
+
+  const onlineItems = await loadTVMazeCatalog();
+
+  catalog = mergeCatalog(catalog, onlineItems);
+
+  isLoading = false;
+
+  updateGenres();
+  applyFilters();
+
+  if (catalog.length === 0) {
+    elements.status.textContent =
+      "Не удалось загрузить каталог. Проверь локальные JSON-файлы.";
+  } else {
+    elements.status.textContent =
+      `В каталоге ${catalog.length} произведений`;
+  }
+}
+
+init().catch((error) => {
+  console.error("Ошибка запуска сайта:", error);
+
+  elements.status.textContent =
+    "Возникла ошибка при загрузке каталога.";
 });
-
-onlySeries.addEventListener('change', () => { if (searchInput.value.trim()) doSearch(searchInput.value); });
-sortSelect.addEventListener('change', () => { if (searchInput.value.trim()) doSearch(searchInput.value); });
-
-// ============ СТАРТ ============
-initTheme();
-loadWatchlist();
